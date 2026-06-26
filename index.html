@@ -1,82 +1,1437 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="José André Pereira — Backend Software Engineer specializing in Java, Spring Boot, Microservices and Distributed Systems.">
+  <title>José André Pereira</title>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
 
-    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
-    <title>José Pereira</title>
-  </head>
-  <body onload="updateAboutMe(); loadProjects('created');">
-    <div class="container">
-        <nav class="row d-flex justify-content-center">
-            <a class="mr-2 mt-4 text-monospace" href="https://github.com/josepereira1">GitHub</a>
-            <p class="mr-2 mt-4 text-monospace"> | </p>
-            <a class="mr-2 mt-4 text-monospace" href="https://www.linkedin.com/in/joseandrepereira/">Linkedin</a>
-            <p class="mr-2 mt-4 text-monospace"> | </p>
-            <a class="mr-2 mt-4 text-monospace" href="https://www.credly.com/users/jose-pereira.cd4a4c21">Credly</a>
-            <p class="mr-2 mt-4 text-monospace"> | </p>
-            <a class="mt-4 text-monospace" href="https://stackoverflow.com/users/12980274/jos%c3%a9-pereira">StackExchange</a>
-        </nav>
-        <div class="row d-flex justify-content-center">
-            <h2 class="text-center pt-3">About me</h2>
-            <p class="text-monospace text-justify">Welcome to my personal website, here you can find some information about me. My name is José Pereira, I am <span id="age"></span> years old, living in Portugal. I am <a href="https://miei.di.uminho.pt">Master's in Software Engineering</a> at <a href="https://www.uminho.pt/EN/Pages/default.aspx">University of Minho</a>. I am working for the <a href="https://www.celfocus.com/">Celfocus</a> as a Backend Developer.</p>
-            <p class="text-monospace text-justify">My master degree is specialized in <b>Application and Software Systemns Engineering</b>. My master <a href="https://github.com/josepereira1/dissertation">dissertation</a> is about of microservices architectures, principles and patterns applied to an ecommerce problem.</p>
-        </div>
-        <div class="row d-flex justify-content-center">
-            <h4 id="message" class="center">Projects</h4>
-        </div>
-        <div class="row d-flex justify-content-center">
-            <h6 id="message" class="text-center">(projects from github repositories, can choose the ordering method)</h6>
-        </div>
-        <div class="row d-flex justify-content-center">
-            <button onclick="loadProjects('created')" type="button" class="btn btn-primary mr-2 mt-1">CREATION DATE</button> 
-            <button onclick="loadProjects('full_name')" type="button" class="btn btn-primary mr-2 mt-1">NAME</button>
-            <button onclick="loadProjects('updated')" type="button" class="btn btn-primary mr-2 mt-1">UPDATE DATE</button>
-        </div>
-        <div class="row col s12">
-            <table id="projectsTable" class="table mt-5">
-                <thead>
-                    <tr>
-                        <th class="text-center" style="width: 30%">Name</th>
-                        <th class="text-center" style="width: 15%">Created</th>
-                        <th class="text-center" style="width: 15%">Last update</th>
-                        <th class="text-center" style="width: 20%">Language (most used)</th>
-                        <th class="text-center" style="width: 20%">Download</th>
-                    </tr>
-                </thead>
-                <tbody id="projectTableContent">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-                </tbody>
-            </table>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ================================
+       Variables
+    ================================ */
+    :root {
+      --bg:         #0d1117;
+      --surface:    #161b22;
+      --surface-2:  #21262d;
+      --border:     #30363d;
+      --text:       #e6edf3;
+      --muted:      #8b949e;
+      --accent:     #58a6ff;
+      --accent-dim: #1f6feb;
+      --green:      #3fb950;
+      --font:       'Inter', system-ui, sans-serif;
+      --mono:       'JetBrains Mono', 'Fira Code', monospace;
+      --nav-h:      64px;
+      --max-w:      1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    /* ================================
+       NAV
+    ================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); opacity: 1; }
+
+    .nav-links .btn-cv {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      transition: background 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-links .btn-cv:hover {
+      background: var(--accent);
+      color: var(--bg);
+      opacity: 1;
+    }
+
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    /* ================================
+       SECTIONS — COMMON
+    ================================ */
+    section {
+      padding: 5rem 2rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ================================
+       HERO
+    ================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-greeting {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: filter 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      opacity: 1;
+      color: var(--bg);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .hero-socials a {
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .hero-socials a:hover {
+      color: var(--text);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    /* ================================
+       ABOUT
+    ================================ */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3.5rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    #about .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.85;
+    }
+
+    #about .about-text p a { color: var(--accent); }
+    #about .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .about-card-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact-item:last-child { border-bottom: none; }
+
+    .fact-icon {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+      width: 16px;
+      flex-shrink: 0;
+    }
+
+    .fact-val { color: var(--text); font-weight: 500; font-size: 0.9rem; }
+    .fact-key { color: var(--muted); font-size: 0.75rem; }
+
+    /* ================================
+       SKILLS
+    ================================ */
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .skill-cat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.25s;
+    }
+
+    .skill-cat:hover { border-color: var(--accent-dim); }
+
+    .skill-cat-name {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      font-family: var(--mono);
+    }
+
+    /* ================================
+       EXPERIENCE
+    ================================ */
+    #experience .timeline {
+      margin-top: 2rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      padding-left: 2rem;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 8px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent-dim);
+    }
+
+    .tl-company {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tl-role {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0.1rem 0 0.2rem;
+    }
+
+    .tl-meta {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .tl-sector {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      font-family: var(--mono);
+    }
+
+    .tl-project-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-style: italic;
+      margin: 0.75rem 0 0.3rem;
+    }
+
+    .tl-item ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tl-item ul li {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0.18rem 0 0.18rem 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tl-item ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.28rem;
+    }
+
+    /* ================================
+       PROJECTS
+    ================================ */
+    #projects .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .proj-card[data-href] { cursor: pointer; }
+
+    .proj-card:hover {
+      border-color: var(--accent-dim);
+      transform: translateY(-3px);
+    }
+
+    .proj-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .proj-icon { font-size: 1.4rem; color: var(--accent); }
+
+    .proj-links { display: flex; gap: 0.75rem; }
+    .proj-links a { color: var(--muted); font-size: 0.95rem; transition: color 0.2s; }
+    .proj-links a:hover { color: var(--text); opacity: 1; }
+
+    .proj-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .proj-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .proj-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .proj-tech span {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px solid rgba(88, 166, 255, 0.2);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    /* GitHub repos sub-section */
+    .gh-section {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .gh-section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .gh-section-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gh-section > p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sort-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .sort-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--mono);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .sort-btn:hover,
+    .sort-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .repo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent-dim);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .repo-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .repo-desc {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .repo-meta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .repo-lang {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .repo-lang::before {
+      content: '';
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .repo-date {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .repos-pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .page-btn:hover,
+    .page-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ================================
+       SPEAKING
+    ================================ */
+    #speaking .speaking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .speaking-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .speaking-card .sc-meta {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .speaking-card ul { list-style: none; padding: 0; }
+
+    .speaking-card ul li {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0.18rem 0 0.18rem 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .speaking-card ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.28rem;
+    }
+
+    /* ================================
+       EDUCATION
+    ================================ */
+    #education .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .edu-icon {
+      font-size: 1.75rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .edu-uni {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-degree {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin: 0.2rem 0;
+    }
+
+    .edu-period {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-diss {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .cert-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .cert-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .cert-badge .fa-aws { color: #FF9900; font-size: 1.2rem; }
+
+    /* ================================
+       BLOG
+    ================================ */
+    #blog .blog-placeholder {
+      margin-top: 2rem;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .blog-placeholder i.big {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .blog-placeholder h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .blog-placeholder p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 480px;
+      margin: 0 auto 1.75rem;
+      line-height: 1.7;
+    }
+
+    /* ================================
+       FOOTER
+    ================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-socials a {
+      color: var(--muted);
+      font-size: 1.1rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer-socials a:hover {
+      color: var(--text);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ================================
+       LOADER
+    ================================ */
+    .loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: var(--mono);
+    }
+
+    .loader::after {
+      content: '';
+      width: 16px; height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================================
+       RESPONSIVE
+    ================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        gap: 1.25rem;
+        z-index: 99;
+      }
+
+      .nav-hamburger { display: block; }
+
+      #about .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-name { font-size: 2.6rem; }
+
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================
+       NAV
+  ================================ -->
+  <nav id="main-nav">
+    <span class="nav-logo">JAP.</span>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li>
+        <a href="CV_JoseAndrePereira.pdf" download class="btn-cv">
+          <i class="fas fa-download"></i> Resume
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ================================
+       HERO
+  ================================ -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">// hello, world</p>
+      <h1 class="hero-name">José André<br>Pereira</h1>
+      <p class="hero-title">Backend Software Engineer</p>
+      <p class="hero-bio">
+        5 years designing and building scalable Java microservices and distributed systems.
+        Passionate about software craftsmanship, architecture patterns, and writing code that lasts.
+      </p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn-primary">
+          <i class="fas fa-briefcase"></i> View Experience
+        </a>
+        <a href="CV_JoseAndrePereira.pdf" download class="btn-outline">
+          <i class="fas fa-download"></i> Download CV
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/josepereira1" target="_blank" rel="noopener" title="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/joseandrepereira/" target="_blank" rel="noopener" title="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://www.credly.com/users/jose-pereira.cd4a4c21" target="_blank" rel="noopener" title="Credly — Certifications">
+          <i class="fas fa-certificate"></i>
+        </a>
+        <a href="https://stackoverflow.com/users/12980274/jos%c3%a9-pereira" target="_blank" rel="noopener" title="Stack Overflow">
+          <i class="fab fa-stack-overflow"></i>
+        </a>
+        <a href="mailto:joseandremp@gmail.com" title="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================================
+       ABOUT
+  ================================ -->
+  <section id="about">
+    <p class="section-label">// 01. about</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a Backend Software Engineer based in Viana do Castelo, Portugal, with 5 years of
+          experience designing and building <strong>Java microservices</strong> and distributed systems
+          across financial, telecommunications, and retail sectors. My stack centres on
+          <strong>Java</strong>, <strong>Spring Boot</strong>, and event-driven architectures with
+          Kafka, PostgreSQL, and Docker/Kubernetes.
+        </p>
+        <p>
+          I hold an <a href="https://miei.di.uminho.pt" target="_blank" rel="noopener">Integrated Master's
+          in Software Engineering</a> from the <a href="https://www.uminho.pt" target="_blank" rel="noopener">
+          University of Minho</a>, specialised in Application Engineering and Software Systems. My
+          <a href="https://hdl.handle.net/1822/85581" target="_blank" rel="noopener">dissertation</a>
+          focused on microservices architecture patterns — Saga, CQRS, and hexagonal architecture —
+          applied to an e-commerce case study deployed on GCP.
+        </p>
+        <p>
+          I care about software craftsmanship and enjoy exchanging ideas with fellow engineers.
+          In April 2026, I was invited as a guest lecturer at University of Minho to talk about
+          microservices patterns, distributed systems trade-offs, and the Monolith vs Microservices debate.
+        </p>
+      </div>
+      <div class="about-card">
+        <p class="about-card-title">// quick facts</p>
+        <div class="fact-item">
+          <i class="fas fa-map-marker-alt fact-icon"></i>
+          <div>
+            <div class="fact-val">Viana do Castelo, Portugal</div>
+            <div class="fact-key">Location</div>
+          </div>
         </div>
-        <div class="row d-flex justify-content-center">
-            <ul id="pagination" class="pagination"></ul>
+        <div class="fact-item">
+          <i class="fas fa-briefcase fact-icon"></i>
+          <div>
+            <div class="fact-val">5 years</div>
+            <div class="fact-key">Professional experience</div>
+          </div>
         </div>
+        <div class="fact-item">
+          <i class="fas fa-code fact-icon"></i>
+          <div>
+            <div class="fact-val">Java · Spring Boot · Microservices</div>
+            <div class="fact-key">Primary stack</div>
+          </div>
+        </div>
+        <div class="fact-item">
+          <i class="fas fa-graduation-cap fact-icon"></i>
+          <div>
+            <div class="fact-val">MSc Software Engineering</div>
+            <div class="fact-key">University of Minho</div>
+          </div>
+        </div>
+        <div class="fact-item">
+          <i class="fas fa-language fact-icon"></i>
+          <div>
+            <div class="fact-val">PT (Native) · EN (B2)</div>
+            <div class="fact-key">Languages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================================
+       SKILLS
+  ================================ -->
+  <section id="skills">
+    <p class="section-label">// 02. skills</p>
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="skills-grid">
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Languages & Frameworks</p>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Data JPA</span>
+          <span class="tag">Spring Security</span>
+          <span class="tag">Hibernate</span>
+          <span class="tag">MapStruct</span>
+          <span class="tag">OpenFeign</span>
+          <span class="tag">Liquibase</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Architecture</p>
+        <div class="tags">
+          <span class="tag">Microservices</span>
+          <span class="tag">Distributed Systems</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Hexagonal Arch.</span>
+          <span class="tag">Clean Architecture</span>
+          <span class="tag">SOLID</span>
+          <span class="tag">CQRS</span>
+          <span class="tag">Saga Pattern</span>
+          <span class="tag">Event Sourcing</span>
+          <span class="tag">OpenAPI / Swagger</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Data & Messaging</p>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">RabbitMQ</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Apache Solr</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">DevOps & Cloud</p>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">AWS</span>
+          <span class="tag">GCP</span>
+          <span class="tag">Datadog</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Testing & Tools</p>
+        <div class="tags">
+          <span class="tag">JUnit</span>
+          <span class="tag">Mockito</span>
+          <span class="tag">JMeter</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">AI & Emerging</p>
+        <div class="tags">
+          <span class="tag">LLM Integration</span>
+          <span class="tag">AI-assisted Dev</span>
+          <span class="tag">JWT / Spring Security</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================================
+       EXPERIENCE
+  ================================ -->
+  <section id="experience">
+    <p class="section-label">// 03. experience</p>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-company">KCS IT</div>
+        <div class="tl-role">Backend Software Engineer</div>
+        <div class="tl-meta">APR 2026 – PRESENT &nbsp;·&nbsp; Porto, Portugal</div>
+        <span class="tl-sector">Financial / Accountability</span>
+        <ul>
+          <li>Contributing to backend services for a financial management and accounting platform.</li>
+          <li>Working with Java, Spring Boot, microservices architecture, and PostgreSQL.</li>
+          <li>Using Apache Solr for search and indexing, and Redis for caching strategies.</li>
+          <li>Collaborating in an Agile Scrum team with continuous delivery practices.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-company">Celfocus</div>
+        <div class="tl-role">Backend Software Engineer</div>
+        <div class="tl-meta">JUL 2024 – APR 2026 &nbsp;·&nbsp; Porto, Portugal</div>
+        <span class="tl-sector">Telecommunications</span>
+        <ul>
+          <li>Contributing to a large-scale platform aligned with TM Forum standards.</li>
+          <li>Implementing scalable Java 11/17 microservices with Spring Boot, PostgreSQL, and MongoDB in a distributed architecture.</li>
+          <li>Collaborating in a distributed Agile team of 50+ members.</li>
+        </ul>
+        <span class="tl-sector" style="margin-top:0.75rem;display:inline-block">Financial</span>
+        <ul>
+          <li>Co-designed and implemented a document management microservice using Java 17, Spring Boot, and PostgreSQL.</li>
+          <li>Contributed to architectural decisions alongside Solution Architect and Tech Lead.</li>
+          <li>Applied microservices best practices to ensure scalability and maintainability.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-company">ITSector</div>
+        <div class="tl-role">Backend Software Engineer</div>
+        <div class="tl-meta">AUG 2023 – JUN 2024 &nbsp;·&nbsp; Porto, Portugal</div>
+        <span class="tl-sector">Financial</span>
+        <ul>
+          <li>Contributed to modernisation of financial systems through Java-based microservices supporting digital transformation initiatives.</li>
+          <li>Managed database schema versioning using Liquibase and Microsoft SQL Server.</li>
+          <li>Containerised services using Docker.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-company">Devoteam</div>
+        <div class="tl-role">Backend Software Engineer</div>
+        <div class="tl-meta">APR 2022 – JUN 2023 &nbsp;·&nbsp; Porto, Portugal</div>
+        <span class="tl-sector">Retail</span>
+        <ul>
+          <li>Designed and developed microservices for a retail e-commerce platform.</li>
+          <li>Built REST APIs using Java, Spring Boot, PostgreSQL, and MongoDB.</li>
+          <li>Integrated Kafka for asynchronous communication between services.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-company">CGI</div>
+        <div class="tl-role">Trainee Backend Software Engineer</div>
+        <div class="tl-meta">MAR 2021 – DEC 2021 &nbsp;·&nbsp; Porto, Portugal</div>
+        <span class="tl-sector">Utilities</span>
+        <ul>
+          <li>Developed backend components using Java and Spring MVC.</li>
+          <li>Managed PostgreSQL database interactions.</li>
+          <li>Built Robotic Process Automation (RPA) solutions and reporting templates.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================================
+       PROJECTS
+  ================================ -->
+  <section id="projects">
+    <p class="section-label">// 04. personal projects</p>
+    <h2 class="section-title">Personal Projects</h2>
+
+    <div class="featured-grid">
+
+      <div class="proj-card" data-href="https://hdl.handle.net/1822/85581">
+        <div class="proj-card-top">
+          <i class="fas fa-network-wired proj-icon"></i>
+          <div class="proj-links">
+            <a href="https://github.com/josepereira1/dissertation" target="_blank" rel="noopener" title="GitHub repository">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://hdl.handle.net/1822/85581" target="_blank" rel="noopener" title="Dissertation document">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-name">Microservices Architecture — E-commerce Case Study</h3>
+        <p class="proj-desc">
+          Master's dissertation: designed and implemented a microservices-based e-commerce system
+          applying Saga, CQRS, and hexagonal architecture patterns. Deployed on GCP with JMeter
+          load testing under realistic distributed conditions.
+        </p>
+        <div class="proj-tech">
+          <span>Java</span><span>Spring Boot</span><span>Kafka</span>
+          <span>PostgreSQL</span><span>Docker</span><span>GCP</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-href="https://github.com/josepereira1/ms">
+        <div class="proj-card-top">
+          <i class="fas fa-wallet proj-icon"></i>
+          <div class="proj-links">
+            <a href="https://github.com/josepereira1/ms" target="_blank" rel="noopener" title="GitHub repository">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-name">Personal Finance Tracking App</h3>
+        <p class="proj-desc">
+          Full-stack finance tracker self-hosted on a Raspberry Pi. Multi-user, hexagonal architecture,
+          advanced filtering and analytics. AI-assisted movement registration via natural language
+          input (in development).
+        </p>
+        <div class="proj-tech">
+          <span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span>
+          <span>Vue.js</span><span>Docker</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-href="https://about-microservices.pages.dev/">
+        <div class="proj-card-top">
+          <i class="fas fa-book-open proj-icon"></i>
+          <div class="proj-links">
+            <a href="https://about-microservices.pages.dev/" target="_blank" rel="noopener" title="Website">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-name">About Microservices</h3>
+        <p class="proj-desc">
+          Knowledge base on microservices patterns — Decomposition, CQRS, Saga, Event Sourcing,
+          Transactional Messaging, Service Discovery, and Security. Distilled from dissertation
+          research and real-world professional experience.
+        </p>
+        <div class="proj-tech">
+          <span>Static Site</span><span>Architecture Patterns</span><span>Documentation</span>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Optional JavaScript -->
+    <!-- GitHub Repos -->
+    <div class="gh-section">
+      <div class="gh-section-header">
+        <i class="fab fa-github" style="color: var(--muted)"></i>
+        <h3>GitHub Repositories</h3>
+      </div>
+      <p>Public repositories fetched live from the GitHub API.</p>
+      <div class="sort-row">
+        <button class="sort-btn active" data-sort="created" onclick="sortRepos(this)">Creation date</button>
+        <button class="sort-btn" data-sort="full_name" onclick="sortRepos(this)">Name</button>
+        <button class="sort-btn" data-sort="updated" onclick="sortRepos(this)">Last updated</button>
+      </div>
+      <div id="repos-container">
+        <div class="loader">Loading repositories</div>
+      </div>
+      <div class="repos-pagination" id="repos-pagination"></div>
+    </div>
+  </section>
 
-    <!-- jquery library CDN -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <hr class="divider">
 
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  <!-- ================================
+       SPEAKING
+  ================================ -->
+  <section id="speaking">
+    <p class="section-label">// 05. speaking & teaching</p>
+    <h2 class="section-title">Speaking</h2>
 
-    <!-- loadit libraries (https://github.com/bakincode/loadit) -->
-    <script type="text/javascript" src="js/loadit-js/app.js"></script>
-    <script type="text/javascript" src="js/loadit-js/projects-content.js"></script>
-    <script type="text/javascript" src="js/loadit-js/projects-pagination.js"></script>
-    <script type="text/javascript" src="js/loadit-js/projects-table.js"></script>
-    <script type="text/javascript" src="js/loadit-js/utils.js"></script>
-    <script type="text/javascript" src="js/loadit-js/variables.js"></script>
+    <div class="speaking-card">
+      <h3>Guest Lecturer — Master's in Application Engineering</h3>
+      <div class="sc-meta">University of Minho &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Braga, Portugal</div>
+      <ul>
+        <li>Invited by Prof. António Nestor Ribeiro to lecture on Microservices Patterns — Saga, CQRS, and Domain Events — and how they address common distributed systems challenges.</li>
+        <li>Bridged academic foundations with real-world practice, sharing lessons from both the dissertation research and professional experience.</li>
+        <li>Led a discussion on the Monolith vs Microservices debate, advocating that architectural decisions should be driven by context rather than trends.</li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- other stuff -->
-    <script type="text/javascript" src="js/app.js"></script>
+  <hr class="divider">
+
+  <!-- ================================
+       EDUCATION
+  ================================ -->
+  <section id="education">
+    <p class="section-label">// 06. education</p>
+    <h2 class="section-title">Education</h2>
+
+    <div class="edu-card">
+      <i class="fas fa-university edu-icon"></i>
+      <div>
+        <div class="edu-uni">University of Minho</div>
+        <div class="edu-degree">Integrated Master's in Software Engineering — Application Engineering &amp; Software Systems</div>
+        <div class="edu-period">SEP 2016 – JUN 2023 &nbsp;·&nbsp; Braga, Portugal</div>
+        <div class="edu-diss">
+          Dissertation: <a href="https://hdl.handle.net/1822/85581" target="_blank" rel="noopener">
+            Study on the importance of Principles and Patterns of Microservices Architectures
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <p class="section-label" style="margin-bottom: 0.75rem;">// certifications</p>
+      <div class="cert-row">
+        <div class="cert-badge">
+          <i class="fab fa-aws"></i>
+          AWS Certified Cloud Practitioner
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================================
+       BLOG
+  ================================ -->
+  <section id="blog">
+    <p class="section-label">// 07. blog</p>
+    <h2 class="section-title">Blog & Articles</h2>
+
+    <div class="blog-placeholder">
+      <i class="fas fa-pen-nib big"></i>
+      <h3>Coming Soon</h3>
+      <p>
+        Articles on microservices patterns, distributed systems, and software architecture —
+        drawn from my dissertation research and real-world engineering experience. Stay tuned.
+      </p>
+      <a href="https://about-microservices.pages.dev/" target="_blank" rel="noopener" class="btn-outline">
+        <i class="fas fa-external-link-alt"></i> About Microservices (preview)
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================
+       FOOTER
+  ================================ -->
+  <footer>
+    <div class="footer-socials">
+      <a href="https://github.com/josepereira1" target="_blank" rel="noopener" title="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/joseandrepereira/" target="_blank" rel="noopener" title="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://www.credly.com/users/jose-pereira.cd4a4c21" target="_blank" rel="noopener" title="Credly">
+        <i class="fas fa-certificate"></i>
+      </a>
+      <a href="https://stackoverflow.com/users/12980274/jos%c3%a9-pereira" target="_blank" rel="noopener" title="Stack Overflow">
+        <i class="fab fa-stack-overflow"></i>
+      </a>
+      <a href="mailto:joseandremp@gmail.com" title="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+    <p class="footer-copy">
+      Designed &amp; built by José André Pereira &nbsp;·&nbsp; <span id="year"></span>
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+
 </body>
 </html>
