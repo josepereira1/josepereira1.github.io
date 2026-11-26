@@ -6,7 +6,19 @@
   <meta name="description" content="José André Pereira — Backend Software Engineer specializing in Java, Spring Boot, Microservices and Distributed Systems.">
   <title>José André Pereira</title>
 
-  <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://josepereira1.github.io/">
+  <meta property="og:title" content="José André Pereira — Backend Software Engineer">
+  <meta property="og:description" content="Backend Software Engineer specializing in Java, Spring Boot, Microservices and Distributed Systems.">
+  <meta property="og:image" content="https://josepereira1.github.io/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="José André Pereira — Backend Software Engineer">
+  <meta name="twitter:description" content="Backend Software Engineer specializing in Java, Spring Boot, Microservices and Distributed Systems.">
+  <meta name="twitter:image" content="https://josepereira1.github.io/images/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -357,6 +369,17 @@
       text-transform: uppercase;
       margin-bottom: 1rem;
     }
+
+    .skills-group-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .skills-group-title:first-of-type { margin-top: 2rem; }
 
     .tags {
       display: flex;
@@ -1003,10 +1026,20 @@
       <div class="about-text">
         <p>
           I'm a Backend Software Engineer based in Viana do Castelo, Portugal, with 5 years of
-          experience designing and building <strong>Java microservices</strong> and distributed systems
-          across financial, telecommunications, and retail sectors. My stack centres on
-          <strong>Java</strong>, <strong>Spring Boot</strong>, and event-driven architectures with
-          Kafka, PostgreSQL, and Docker/Kubernetes.
+          experience designing and building <strong>Java microservices</strong> and distributed systems,
+          with a background in the financial sector (banking, trade finance, and risk management) as
+          well as telecommunications and retail. My core stack centres on <strong>Java</strong>,
+          <strong>Spring Boot</strong>, and <strong>microservices</strong>, backed by SQL databases
+          (PostgreSQL, Oracle), with a strong focus on applying sound architectural principles and
+          patterns — Clean/Hexagonal Architecture, SOLID, and design patterns.
+        </p>
+        <p>
+          I care about software craftsmanship and enjoy exchanging ideas with fellow engineers.
+          In April 2026, I was invited as a guest lecturer at University of Minho to talk about
+          microservices patterns, distributed systems trade-offs, and the Monolith vs Microservices debate.
+          Beyond my core stack, I'm actively deepening my knowledge of event-driven architectures (Kafka),
+          container orchestration (Kubernetes), CI/CD pipelines, and cloud platforms (AWS), along with
+          MongoDB and Redis.
         </p>
         <p>
           I hold an <a href="https://miei.di.uminho.pt" target="_blank" rel="noopener">Integrated Master's
@@ -1015,11 +1048,6 @@
           <a href="https://hdl.handle.net/1822/85581" target="_blank" rel="noopener">dissertation</a>
           focused on microservices architecture patterns — Saga, CQRS, and hexagonal architecture —
           applied to an e-commerce case study deployed on GCP.
-        </p>
-        <p>
-          I care about software craftsmanship and enjoy exchanging ideas with fellow engineers.
-          In April 2026, I was invited as a guest lecturer at University of Minho to talk about
-          microservices patterns, distributed systems trade-offs, and the Monolith vs Microservices debate.
         </p>
       </div>
       <div class="about-card">
@@ -1071,24 +1099,22 @@
   <section id="skills">
     <p class="section-label">// 02. skills</p>
     <h2 class="section-title">Tech Stack</h2>
+
+    <p class="skills-group-title">// core skills</p>
     <div class="skills-grid">
 
       <div class="skill-cat">
         <p class="skill-cat-name">Languages & Frameworks</p>
         <div class="tags">
-          <span class="tag">Java</span>
+          <span class="tag">Java (8–21)</span>
           <span class="tag">Spring Boot</span>
           <span class="tag">Spring Data JPA</span>
-          <span class="tag">Spring Security</span>
           <span class="tag">Hibernate</span>
-          <span class="tag">MapStruct</span>
-          <span class="tag">OpenFeign</span>
-          <span class="tag">Liquibase</span>
         </div>
       </div>
 
       <div class="skill-cat">
-        <p class="skill-cat-name">Architecture</p>
+        <p class="skill-cat-name">Architecture & Design</p>
         <div class="tags">
           <span class="tag">Microservices</span>
           <span class="tag">Distributed Systems</span>
@@ -1096,23 +1122,61 @@
           <span class="tag">Hexagonal Arch.</span>
           <span class="tag">Clean Architecture</span>
           <span class="tag">SOLID</span>
-          <span class="tag">CQRS</span>
-          <span class="tag">Saga Pattern</span>
-          <span class="tag">Event Sourcing</span>
-          <span class="tag">OpenAPI / Swagger</span>
+          <span class="tag">Design Patterns</span>
         </div>
       </div>
 
       <div class="skill-cat">
-        <p class="skill-cat-name">Data & Messaging</p>
+        <p class="skill-cat-name">Databases</p>
         <div class="tags">
           <span class="tag">PostgreSQL</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">SQL Server</span>
+          <span class="tag">Oracle</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Testing</p>
+        <div class="tags">
+          <span class="tag">JUnit</span>
+          <span class="tag">Mockito</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Version Control</p>
+        <div class="tags">
+          <span class="tag">Git</span>
+          <span class="tag">Git Flow</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Containers</p>
+        <div class="tags">
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="skills-group-title">// working knowledge — deepening</p>
+    <div class="skills-grid">
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Messaging & Caching</p>
+        <div class="tags">
           <span class="tag">Kafka</span>
           <span class="tag">RabbitMQ</span>
           <span class="tag">Redis</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Other Databases & Search</p>
+        <div class="tags">
+          <span class="tag">MongoDB</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">MySQL</span>
           <span class="tag">Apache Solr</span>
         </div>
       </div>
@@ -1120,8 +1184,9 @@
       <div class="skill-cat">
         <p class="skill-cat-name">DevOps & Cloud</p>
         <div class="tags">
-          <span class="tag">Docker</span>
           <span class="tag">Kubernetes</span>
+          <span class="tag">OpenShift</span>
+          <span class="tag">Jenkins</span>
           <span class="tag">AWS</span>
           <span class="tag">GCP</span>
           <span class="tag">Datadog</span>
@@ -1130,21 +1195,40 @@
       </div>
 
       <div class="skill-cat">
-        <p class="skill-cat-name">Testing & Tools</p>
+        <p class="skill-cat-name">Testing (BDD & Performance)</p>
         <div class="tags">
-          <span class="tag">JUnit</span>
-          <span class="tag">Mockito</span>
+          <span class="tag">Cucumber</span>
           <span class="tag">JMeter</span>
-          <span class="tag">Git</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Integration & Tooling</p>
+        <div class="tags">
+          <span class="tag">Spring Security</span>
+          <span class="tag">JWT</span>
+          <span class="tag">OpenFeign</span>
+          <span class="tag">MapStruct</span>
+          <span class="tag">Liquibase</span>
+          <span class="tag">OpenAPI / Swagger</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <p class="skill-cat-name">Patterns & Concepts</p>
+        <div class="tags">
+          <span class="tag">Saga</span>
+          <span class="tag">CQRS</span>
+          <span class="tag">Event Sourcing</span>
+          <span class="tag">Event-Driven Arch.</span>
         </div>
       </div>
 
       <div class="skill-cat">
         <p class="skill-cat-name">AI & Emerging</p>
         <div class="tags">
-          <span class="tag">LLM Integration</span>
           <span class="tag">AI-assisted Dev</span>
-          <span class="tag">JWT / Spring Security</span>
+          <span class="tag">LLM Integration</span>
         </div>
       </div>
 
@@ -1166,12 +1250,23 @@
         <div class="tl-company">KCS IT</div>
         <div class="tl-role">Backend Software Engineer</div>
         <div class="tl-meta">APR 2026 – PRESENT &nbsp;·&nbsp; Porto, Portugal</div>
-        <span class="tl-sector">Financial / Accountability</span>
+        <span class="tl-sector">Financial / Risk Management</span>
+        <p class="tl-project-label">Trade finance risk management platform (Jul 2026 – Present)</p>
         <ul>
-          <li>Contributing to backend services for a financial management and accounting platform.</li>
-          <li>Working with Java, Spring Boot, microservices architecture, and PostgreSQL.</li>
-          <li>Using Apache Solr for search and indexing, and Redis for caching strategies.</li>
-          <li>Collaborating in an Agile Scrum team with continuous delivery practices.</li>
+          <li>Developing new features for an internal risk management platform in the trade finance domain, on a microservices backend built with Java 21 and Spring Boot.</li>
+          <li>Delivering features end to end — analysing requirements, implementing the solution, writing automated tests, and validating behaviour directly against the services.</li>
+          <li>Writing unit and behaviour-driven tests with JUnit, Mockito, and Cucumber.</li>
+          <li>Working with Oracle and H2 for persistence, deploying through a CI/CD pipeline on OpenShift, Jenkins, and Bitbucket.</li>
+          <li>Using the company's internal AI coding assistant (Claude-based agent) across analysis, implementation, and testing.</li>
+          <li>Collaborating in an international, mostly French-speaking Agile Scrum team, with English as the working language.</li>
+        </ul>
+        <span class="tl-sector" style="margin-top:0.75rem;display:inline-block">Financial / Accountability</span>
+        <p class="tl-project-label">Financial management and accounting platform (Apr 2026 – Jul 2026)</p>
+        <ul>
+          <li>Contributed to backend services for a financial management and accounting platform.</li>
+          <li>Worked with Java, Spring Boot, microservices architecture, and PostgreSQL.</li>
+          <li>Used Apache Solr for search and indexing, and Redis for caching strategies.</li>
+          <li>Collaborated in an Agile Scrum team with continuous delivery practices.</li>
         </ul>
       </div>
 
@@ -1180,12 +1275,14 @@
         <div class="tl-role">Backend Software Engineer</div>
         <div class="tl-meta">JUL 2024 – APR 2026 &nbsp;·&nbsp; Porto, Portugal</div>
         <span class="tl-sector">Telecommunications</span>
+        <p class="tl-project-label">Telecommunications sector project (Dec 2024 – Apr 2026)</p>
         <ul>
           <li>Contributing to a large-scale platform aligned with TM Forum standards.</li>
           <li>Implementing scalable Java 11/17 microservices with Spring Boot, PostgreSQL, and MongoDB in a distributed architecture.</li>
           <li>Collaborating in a distributed Agile team of 50+ members.</li>
         </ul>
         <span class="tl-sector" style="margin-top:0.75rem;display:inline-block">Financial</span>
+        <p class="tl-project-label">Financial sector project (Jul 2024 – Dec 2024)</p>
         <ul>
           <li>Co-designed and implemented a document management microservice using Java 17, Spring Boot, and PostgreSQL.</li>
           <li>Contributed to architectural decisions alongside Solution Architect and Tech Lead.</li>
@@ -1211,9 +1308,9 @@
         <div class="tl-meta">APR 2022 – JUN 2023 &nbsp;·&nbsp; Porto, Portugal</div>
         <span class="tl-sector">Retail</span>
         <ul>
-          <li>Designed and developed microservices for a retail e-commerce platform.</li>
-          <li>Built REST APIs using Java, Spring Boot, PostgreSQL, and MongoDB.</li>
+          <li>Designed the microservices architecture of an e-commerce management tool MVP and implemented its core services and REST APIs using Java, Spring Boot, PostgreSQL, and MongoDB.</li>
           <li>Integrated Kafka for asynchronous communication between services.</li>
+          <li>Implemented unit tests with JUnit and Mockito in an Agile Scrum team with continuous delivery practices.</li>
         </ul>
       </div>
 
@@ -1223,8 +1320,7 @@
         <div class="tl-meta">MAR 2021 – DEC 2021 &nbsp;·&nbsp; Porto, Portugal</div>
         <span class="tl-sector">Utilities</span>
         <ul>
-          <li>Developed backend components using Java and Spring MVC.</li>
-          <li>Managed PostgreSQL database interactions.</li>
+          <li>Developed backend components using Java, Spring MVC, and PostgreSQL.</li>
           <li>Built Robotic Process Automation (RPA) solutions and reporting templates.</li>
         </ul>
       </div>
@@ -1243,30 +1339,6 @@
 
     <div class="featured-grid">
 
-      <div class="proj-card" data-href="https://hdl.handle.net/1822/85581">
-        <div class="proj-card-top">
-          <i class="fas fa-network-wired proj-icon"></i>
-          <div class="proj-links">
-            <a href="https://github.com/josepereira1/dissertation" target="_blank" rel="noopener" title="GitHub repository">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://hdl.handle.net/1822/85581" target="_blank" rel="noopener" title="Dissertation document">
-              <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-        </div>
-        <h3 class="proj-name">Microservices Architecture — E-commerce Case Study</h3>
-        <p class="proj-desc">
-          Master's dissertation: designed and implemented a microservices-based e-commerce system
-          applying Saga, CQRS, and hexagonal architecture patterns. Deployed on GCP with JMeter
-          load testing under realistic distributed conditions.
-        </p>
-        <div class="proj-tech">
-          <span>Java</span><span>Spring Boot</span><span>Kafka</span>
-          <span>PostgreSQL</span><span>Docker</span><span>GCP</span>
-        </div>
-      </div>
-
       <div class="proj-card" data-href="https://github.com/josepereira1/ms">
         <div class="proj-card-top">
           <i class="fas fa-wallet proj-icon"></i>
@@ -1278,9 +1350,9 @@
         </div>
         <h3 class="proj-name">Personal Finance Tracking App</h3>
         <p class="proj-desc">
-          Full-stack finance tracker self-hosted on a Raspberry Pi. Multi-user, hexagonal architecture,
-          advanced filtering and analytics. AI-assisted movement registration via natural language
-          input (in development).
+          Full-stack, multi-user finance tracker self-hosted on a Raspberry Pi, built with Clean
+          Architecture. Advanced filtering and financial analytics. AI-assisted movement registration
+          via natural language input (in development).
         </p>
         <div class="proj-tech">
           <span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span>
